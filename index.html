@@ -10,7 +10,7 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADZklEQVR42u3csXEbMRAFUOjmGnAFVgcKPYqsLhirA3didcCYXSjTKGQH7sAtOPE4oEmNz4cjsbvvhww0WOjN4g5a8e7z1+9N5FwmWyBwCBwCh8AhcAgcAofAIXAIHCJwCBwCh8AhcAgcEiNzlIW+HZ4z7fvjbq9zkBG4osk+qisqjqwyQlQ32Ts1elsROAQOgUPguJAQN0WJa5zsneoCHytZfYxf12QfVXQpd8W/guHH67e/P3z/9LDoh+wecl7W1cXRhUVuIjMW61m01r78PLanFziwOGVx//SST0YhHFjAgQUcWMCBBRzZWPxZw31wSTMWW7DIkQyXYBuyWL2G0DdjMxZbdIuVa9A5+ssYpFucfBK3eSR55tAt4MDCsfJvv6QxD5GzCXqyzAUbhm5R7p4DCziw8MzxYQ7H/WIWV3m26LUGnaNEtwj957oZCyyq4MACDizgwAIOLODAwj3HYBlkFMg9RxkWNQYHTZ9jUQYHFnBEYvF7DQFHOmYshn0bggMLOLCA41YysICj6RZwYAEHFnCMEyzgwAKOOCyCfhGl6fPNWZg+xyIVi5w4sIADCziwgAMLOLAIFtPnK1gsWYPp8zIsTJ9jUZZFThxYwBGJhelzLPqvAQ4s4MACjlvJwAKOplvAgQUcWMAxTrCAAws44rAwfY5FhzXAgQUcWHjmwCIfizw4sIADCziwGCamz1ewWLIG0+dlWJg+x6Isi5w4sIAjEgvT51j0XwMcWMCBBRy3koEFHE23gAMLOLCAY5xgAQcWcMRhYfociw5rgAMLOLDwzIFFPhZ5cGABBxZwYDFMTJ+vYLFkDabPy7AwfY5FWRY5cWABRyQWps+x6L8GOEqw2AVsG830uW6R/5kDCziwuGoC35AejvsOLLY/yII+cLRqA8a6BRxYlD9WFp0sVztE0pwpzfS5bpG2c3zcPG7VLXK0jWb6fLtuEfR/VVJ1jpPmcfNu8R9rgGNzH1jA0SFYeFu5LgvT51gUYVEFBxZwYAHHChlYeFs548ObSHIcb4fnTPv+uNuPv8iJDBUFxpFPRpS6JjuoupA4cssYv8apicAhcAgcUhxHiJuixDVO9k51gY+VrD7Gr2uyjyq6lIozpOJtReAQOAQOgUPgEDgEDoFDBA6BQ+AQOAQOgUPgkJD5Beduc1zF53GmAAAAAElFTkSuQmCC">
 <title>Nicolas Barber boy</title>
-<meta name="claude:search" content="App de gestión para un barbero que corta en su casa y a domicilio: agenda con traslado, fichas con foto, avisos por WhatsApp, insumos, ventas opcionales, KPIs y exportación a Excel. Diseño oscuro urbano, negro con acentos neón rosado y cian, títulos condensados. Propuesta de colores tipo letrero de neón.">
+<meta name="claude:search" content="App de gestión para un barbero que corta en su casa y a domicilio: agenda con traslado, fichas con foto, avisos por WhatsApp, insumos, ventas opcionales, KPIs, mensajes de WhatsApp editables y exportación a Excel. Diseño oscuro urbano, negro con acentos neón rosado y cian, títulos condensados. Propuesta de colores tipo letrero de neón.">
 <meta name="theme-color" content="#08080b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Bebas+Neue&display=swap" rel="stylesheet">
@@ -246,13 +246,18 @@ function bindFoto(pre){const f=document.getElementById(pre+'File');if(!f)return;
 function fotoNueva(pre,actual){const f=panel.dataset.foto;const v=f===undefined?(actual||''):(f==='none'?'':f);if(v&&!document.getElementById(pre+'FotoOk')?.checked)return{err:true};return{v}}
 function telWa(t){let d=String(t||'').replace(/\D/g,'');if(d.length===9&&d[0]==='9')d='56'+d;if(d.length===8)d='569'+d;return d}
 function lugar(c){return c.mod==='dom'?'a domicilio en '+(c.dir||'tu dirección'):'en mi casa'}
-function msg(k,cl,c,extra){
-  const n=(cl.nombre||'').split(' ')[0],fi=st.cfg.firma||st.cfg.nombre;
-  if(k==='conf')return`Hola ${n}, te confirmo tu hora de ${svName(c).toLowerCase()} ${cuando(c.fecha)} a las ${c.hora}, ${lugar(c)}. Valor ${$$(+c.precio+(+c.extra||0))}. Si no puedes venir, avísame por aquí. ${fi}`;
-  if(k==='rec')return`Hola ${n}, te recuerdo tu hora de ${svName(c).toLowerCase()} ${cuando(c.fecha)} a las ${c.hora}, ${lugar(c)}. Nos vemos. ${fi}`;
-  if(k==='toca')return`Hola ${n}, ya van ${extra.dias} días desde tu último corte. ¿Te agendo? ${extra.h?'Tengo hora '+cuando(extra.h.fecha)+' a las '+extra.h.hora:'Tengo horas esta semana'}, en mi casa o a domicilio. ${fi}`;
-  if(k==='vuelve')return`Hola ${n}, hace tiempo que no te veo. Cuando quieras te agendo, en mi casa o a domicilio. ${fi}`;
-  return''}
+const TPL={
+  conf:['Confirmar cita','Hola {nombre}, te confirmo tu hora de {servicio} {fecha} a las {hora}, {lugar}. Valor {precio}. Si no puedes venir, avísame por aquí. {firma}'],
+  rec:['Recordar cita (el día antes)','Hola {nombre}, te recuerdo tu hora de {servicio} {fecha} a las {hora}, {lugar}. Nos vemos. {firma}'],
+  toca:['Le toca volver','Hola {nombre}, ya van {dias} días desde tu último corte. ¿Te agendo? {hueco}, en mi casa o a domicilio. {firma}'],
+  vuelve:['Dejó de venir','Hola {nombre}, hace tiempo que no te veo. Cuando quieras te agendo, en mi casa o a domicilio. {firma}']};
+const CAMPOS=[['nombre','primer nombre del cliente'],['servicio','servicio de la cita'],['fecha','hoy, mañana o el día con fecha'],['hora','hora de la cita'],['lugar','en mi casa o a domicilio con la dirección'],['precio','valor total'],['dias','días desde el último corte'],['hueco','primera hora libre, por ejemplo: Tengo hora mañana a las 11:00'],['firma','tu firma de Ajustes']];
+function rellenar(t,v){return String(t).replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:'')}
+function msg(k,cl,c,extra,tpl){
+  const v={nombre:(cl.nombre||'').split(' ')[0],firma:st.cfg.firma||st.cfg.nombre,dias:extra?.dias??'',hueco:extra?(extra.h?'Tengo hora '+cuando(extra.h.fecha)+' a las '+extra.h.hora:'Tengo horas esta semana'):''};
+  if(c){Object.assign(v,{servicio:svName(c).toLowerCase(),fecha:cuando(c.fecha),hora:c.hora,lugar:lugar(c),precio:$$(+c.precio+(+c.extra||0))})}
+  const t=tpl??((st.cfg.plantillas&&st.cfg.plantillas[k])||TPL[k]?.[1]||'');
+  return rellenar(t,v).replace(/ {2,}/g,' ').trim()}
 function waBtn(k,cl,c,label,extra){
   const tel=telWa(cl.tel),mark=k==='conf'||k==='rec';
   if(!tel)return`<span class="wa off">Sin teléfono</span>`;
@@ -475,6 +480,9 @@ function formStock(id,prod){const s=id?st.stock.find(x=>x.id===id):{nombre:'',un
   <div class="row" style="margin-top:16px"><button class="pri grow" data-act="guardarStock" data-id="${id||''}">Guardar</button>${id?`<button class="ghost" data-act="borrarStock" data-id="${id}" style="color:var(--red)">Borrar</button>`:''}</div>`)}
 
 function srvRow(x){const i=esc(x.id);return`<div class="card srv" data-id="${i}"><label for="sn_${i}">Nombre</label><input id="sn_${i}" class="s-n" value="${esc(x.nombre)}" placeholder="Ej.: Corte y barba"><div class="g2"><div><label for="sc_${i}">Precio en casa</label><input id="sc_${i}" class="s-c" type="number" inputmode="numeric" step="500" value="${+x.casa||0}"></div><div><label for="sd_${i}">Precio a domicilio</label><input id="sd_${i}" class="s-d" type="number" inputmode="numeric" step="500" value="${+x.dom||0}"></div><div><label for="su_${i}">Minutos</label><input id="su_${i}" class="s-u" type="number" inputmode="numeric" step="5" value="${+x.dur||40}"></div><div style="display:flex;align-items:flex-end"><button type="button" class="ghost" data-act="delSrv" data-id="${i}" style="color:var(--red);width:100%">Quitar</button></div></div></div>`}
+function prevTpl(k){const box=document.getElementById('pv_'+k),ta=document.getElementById('tp_'+k);if(!box||!ta)return;
+  const cl=st.clientes[0]||{nombre:'Matías Soto'},s0=srvs()[0],c={fecha:addD(today(),1),hora:'11:00',mod:'casa',sid:s0.id,precio:precioDe(s0,'casa'),extra:0};
+  box.textContent=msg(k,cl,c,{dias:24,h:{fecha:addD(today(),1),hora:'15:00'}},ta.value.trim()||TPL[k][1])}
 function ajustes(){const c=st.cfg;const D=[1,2,3,4,5,6,0];
   open(hd('Ajustes')+`<div class="g2"><div><label for="an">Nombre del barbero</label><input id="an" value="${esc(c.nombre)}"></div><div><label for="afi">Firma en mensajes</label><input id="afi" value="${esc(c.firma)}"></div>
   <div><label for="atr">Traslado habitual (min)</label><input id="atr" type="number" inputmode="numeric" value="${c.trasl}"></div>
@@ -487,6 +495,10 @@ function ajustes(){const c=st.cfg;const D=[1,2,3,4,5,6,0];
   <label class="check" style="margin-top:14px"><input type="checkbox" id="aven" ${c.ventas?'checked':''}> Activar venta de productos</label>
   <label for="afr">Frecuencia por defecto para clientes nuevos (días)</label><input id="afr" type="number" inputmode="numeric" value="${c.freqDef}">
   <button class="pri" style="width:100%;margin-top:14px" data-act="guardarCfg">Guardar ajustes</button>
+  <h2>Mensajes de WhatsApp</h2><p class="mut">Escribe los mensajes a tu manera. Las palabras entre llaves se cambian solas por los datos de cada cliente.</p>
+  <details class="card" style="margin-top:6px"><summary style="cursor:pointer;font-weight:600;min-height:32px">Campos que puedes usar</summary><p class="mut" style="margin:8px 0 0">${CAMPOS.map(([k,d])=>`<b>{${k}}</b> ${esc(d)}`).join('<br>')}</p></details>
+  ${Object.entries(TPL).map(([k,[l,d]])=>`<div class="card"><label for="tp_${k}" style="margin-top:0">${esc(l)}</label><textarea id="tp_${k}" class="tpl" data-k="${k}">${esc((c.plantillas&&c.plantillas[k])||d)}</textarea><p class="mut" style="margin:8px 0 4px">Vista previa</p><div class="okbox" id="pv_${k}" style="margin-top:0;color:var(--ink);white-space:pre-wrap"></div><button type="button" class="ghost" data-act="tplReset" data-k="${k}" style="margin-top:8px">Volver al texto original</button></div>`).join('')}
+  <button class="pri" style="width:100%;margin-top:8px" data-act="guardarCfg">Guardar ajustes y mensajes</button>
   <h2>Exportar a Excel</h2><p class="mut">Descarga clientes, agenda, servicios, stock y resumen en un Excel con los colores de la app.</p><button class="blue" data-act="excel">Exportar a Excel</button>
   <h2>Respaldo</h2><p class="mut">Los datos viven solo en este teléfono. Copia el respaldo y guárdalo en un chat de WhatsApp contigo mismo o en tus notas.</p>
   <div class="row"><button data-act="copiarRespaldo">Copiar respaldo</button><label class="wa" style="background:var(--soft);color:var(--blue);margin:0;cursor:pointer">Cargar archivo<input type="file" id="fileImp" accept=".json,.txt,application/json,text/plain" hidden></label></div>
@@ -496,6 +508,7 @@ function ajustes(){const c=st.cfg;const D=[1,2,3,4,5,6,0];
   <h2>Instalar en el iPhone</h2><p class="mut">${navigator.standalone?'Ya está instalada en la pantalla de inicio.':'Cuando la app tenga su propia dirección web: ábrela en Safari, toca Compartir y luego Agregar a inicio. Se abrirá a pantalla completa, con su ícono, como una app. Dentro de Claude funciona como página.'}</p>
   <p class="mut">Cada foto ocupa unos 15 KB. El teléfono guarda alrededor de 5 MB para esta app, suficiente para varios cientos de clientes con foto.</p>
   <h2>Acerca de</h2><div class="about"><img src="${IMG.pole}" alt="Poste de barbería iluminado"><p class="mut" style="margin:0">Prototipo de gestión para la barbería de ${esc(c.nombre)}. Para instalarla como app en su teléfono, esta página tiene que publicarse en su propia dirección web. Fotos: <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>.</p></div>`);
+  panel.querySelectorAll('.tpl').forEach(t=>{t.oninput=()=>prevTpl(t.dataset.k);prevTpl(t.dataset.k)});
   document.getElementById('fileImp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{document.getElementById('imp').value=t;toast('Archivo leído. Toca Restaurar respaldo.')})}}
 
 function pregunta(texto,act,id,btn){open(hd('Confirmar')+`<p>${texto}</p><div class="row"><button class="pri" data-act="${act}" data-id="${id||''}" data-ok="1">${btn}</button><button data-act="cerrar">Volver</button></div>`)}
@@ -544,6 +557,7 @@ document.addEventListener('click',e=>{
     c.foto=f;const ult=st.citas.filter(x=>x.cid===cl.id&&x.estado==='realizada').sort((a,b)=>(b.fecha+b.hora).localeCompare(a.fecha+a.hora))[0];if(!ult||ult.id===c.id||!cl.foto){cl.foto=f;cl.fotoOk=today()}podar(cl.id);save();close();render();toast('Foto guardada como foto de perfil');break}
   case'fotoCorte':fotoCorte(id);break;
   case'excel':exportarExcel();break;
+  case'tplReset':{const ta=document.getElementById('tp_'+k);if(ta){ta.value=TPL[k][1];prevTpl(k)}break}
   case'quitarFoto':{panel.dataset.foto='none';const im=document.getElementById(k+'Img');im.hidden=true;im.removeAttribute('src');a.hidden=true;const ok=document.getElementById(k+'FotoOk');if(ok)ok.checked=false;break}
   case'nuevoCli':ficha('');break;
   case'guardarCli':{const n=val('cn').trim();if(!n){toast('Falta el nombre');return}const fo=fotoNueva('c',id?cli(id)?.foto:'');if(fo.err){toast('Marca que el cliente aceptó la foto, o quítala');return}let c=id?cli(id):null;if(!c){c={id:'c'+uid(),creado:today(),consent:{ok:false}};st.clientes.push(c)}
@@ -569,7 +583,7 @@ document.addEventListener('click',e=>{
   case'delSrv':{const rows=panel.querySelectorAll('.srv');if(rows.length<2){toast('Debe quedar al menos un servicio');break}panel.querySelector(`.srv[data-id="${CSS.escape(id)}"]`)?.remove();break}
   case'guardarCfg':{const c=st.cfg;const S=[...panel.querySelectorAll('.srv')].map(r=>({id:r.dataset.id,nombre:r.querySelector('.s-n').value.trim(),casa:+r.querySelector('.s-c').value||0,dom:+r.querySelector('.s-d').value||0,dur:Math.max(5,+r.querySelector('.s-u').value||30)})).filter(x=>x.nombre);
     if(!S.length){toast('Agrega al menos un servicio con nombre');return}
-    Object.assign(c,{servicios:S,pCasa:S[0].casa,pDom:S[0].dom,dur:S[0].dur,nombre:val('an').trim()||'Nico',firma:val('afi').trim(),trasl:+val('atr')||0,ini:val('ai')||'10:00',fin:val('af')||'20:00',freqDef:Math.max(7,+val('afr')||21),recDom:+val('arec')||0,ventas:document.getElementById('aven').checked});
+    Object.assign(c,{servicios:S,pCasa:S[0].casa,pDom:S[0].dom,dur:S[0].dur,nombre:val('an').trim()||'Nico',firma:val('afi').trim(),trasl:+val('atr')||0,ini:val('ai')||'10:00',fin:val('af')||'20:00',freqDef:Math.max(7,+val('afr')||21),recDom:+val('arec')||0,ventas:document.getElementById('aven').checked});c.plantillas={};panel.querySelectorAll('.tpl').forEach(t=>{const v=t.value.trim();if(v&&v!==TPL[t.dataset.k][1])c.plantillas[t.dataset.k]=v});
     c.dias=[...panel.querySelectorAll('[data-act="dia-cfg"].on')].map(b=>+b.dataset.k);save();close();render();toast('Ajustes guardados');break}
   case'copiarRespaldo':copiar(JSON.stringify(st));break;
   case'importar':{try{const o=JSON.parse(val('imp'));if(!o||!o.v||!Array.isArray(o.clientes))throw 0;if(!a.dataset.ok){pregunta(`Esto reemplaza los datos actuales por el respaldo (${o.clientes.length} clientes, ${(o.citas||[]).length} citas).`,'importar2','', 'Reemplazar');panel.dataset.imp=JSON.stringify(o);break}}catch(err){toast('El respaldo no es válido');}break}

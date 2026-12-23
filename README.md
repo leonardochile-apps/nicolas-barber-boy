@@ -11,7 +11,7 @@ App de gestión para un barbero que atiende en su casa y a domicilio. Funciona e
 - **Avisos por WhatsApp:** botones que abren WhatsApp con el mensaje ya escrito. No usa servicios pagados.
 - **Stock y ventas:** insumos que se descuentan solos por corte; venta de productos opcional (apagada por defecto).
 - **Números:** ingresos, clientes nuevos y recurrentes, ocupación de la agenda y ganancia por hora en casa y a domicilio.
-- **Ajustes:** servicios y tarifas editables, horario, respaldo y exportación a Excel.
+- **Ajustes:** servicios y tarifas editables, mensajes de WhatsApp editables con vista previa, horario, respaldo y exportación a Excel.
 
 ## Datos
 
