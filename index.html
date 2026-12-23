@@ -521,6 +521,13 @@ function ajustes(){const c=st.cfg;const D=[1,2,3,4,5,6,0];
   panel.querySelectorAll('.tpl').forEach(t=>{t.oninput=()=>prevTpl(t.dataset.k);prevTpl(t.dataset.k)});
   document.getElementById('fileImp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{document.getElementById('imp').value=t;toast('Archivo leído. Toca Restaurar respaldo.')})}}
 
+function peligro(titulo,texto,act,btn){const n=st.clientes.length,c=st.citas.length;
+  open(hd(titulo)+`<div class="warnbox" style="margin-top:0;font-size:15px"><b>Atención: esto no se puede deshacer.</b><br>${texto}${st.demo?'':`<br>Hoy tienes ${n} cliente${n===1?'':'s'} y ${c} cita${c===1?'':'s'} guardados.`}</div>
+  <p style="margin:14px 0 6px">Antes de seguir, guarda una copia:</p><div class="row"><button class="blue" data-act="excel">Exportar a Excel</button><button data-act="copiarRespaldo">Copiar respaldo</button></div><div id="cp"></div>
+  <label for="confBorrar">Para confirmar, escribe BORRAR</label><input id="confBorrar" autocomplete="off" autocapitalize="characters" placeholder="BORRAR">
+  <div class="row" style="margin-top:14px"><button class="pri grow" id="btnBorrar" data-act="${act}" data-ok="1" disabled style="background:var(--red);opacity:.45">${btn}</button><button data-act="cerrar">Cancelar</button></div>`);
+  const i=document.getElementById('confBorrar'),b=document.getElementById('btnBorrar');if(i&&b)i.oninput=()=>{const ok=i.value.trim().toUpperCase()==='BORRAR';b.disabled=!ok;if(b.style)b.style.opacity=ok?'1':'.45'}}
+const confirmado=()=>(document.getElementById('confBorrar')?.value||'').trim().toUpperCase()==='BORRAR';
 function pregunta(texto,act,id,btn){open(hd('Confirmar')+`<p>${texto}</p><div class="row"><button class="pri" data-act="${act}" data-id="${id||''}" data-ok="1">${btn}</button><button data-act="cerrar">Volver</button></div>`)}
 
 function hecha(id,pago){const c=st.citas.find(x=>x.id===id);if(!c)return;c.estado='realizada';c.pago=pago||c.pago||'efectivo';
@@ -599,9 +606,9 @@ document.addEventListener('click',e=>{
   case'copiarRespaldo':copiar(JSON.stringify(st));break;
   case'importar':{try{const o=JSON.parse(val('imp'));if(!o||!o.v||!Array.isArray(o.clientes))throw 0;if(!a.dataset.ok){pregunta(`Esto reemplaza los datos actuales por el respaldo (${o.clientes.length} clientes, ${(o.citas||[]).length} citas).`,'importar2','', 'Reemplazar');panel.dataset.imp=JSON.stringify(o);break}}catch(err){toast('El respaldo no es válido');}break}
   case'importar2':st=fix(JSON.parse(panel.dataset.imp));save();close();render();toast('Respaldo restaurado');break;
-  case'cargarDemo':if(!a.dataset.ok){pregunta('Esto reemplaza los datos actuales por datos de ejemplo.','cargarDemo','','Cargar ejemplo');break}st=demo();save();close();render();break;
-  case'borrarDemo':if(!a.dataset.ok){pregunta('Se borran los datos de ejemplo y la app queda vacía para usarla de verdad. Los precios y el horario se mantienen.','borrarDemo','','Empezar en limpio');break}{const cfg=st.cfg;st=defaults();st.cfg=cfg;save();close();render();toast('Listo, la app está vacía');break}
-  case'borrarTodo':if(!a.dataset.ok){pregunta('¿Borrar todos los datos de este teléfono? Copia el respaldo antes si lo necesitas.','borrarTodo','','Borrar todo');break}st=defaults();save();close();render();break;
+  case'cargarDemo':if(!a.dataset.ok){peligro('Cargar datos de ejemplo','Se borran todos tus clientes, citas, stock y ventas, y se reemplazan por datos de ejemplo ficticios.','cargarDemo','Borrar y cargar ejemplo');break}if(!confirmado())break;st=demo();save();close();render();break;
+  case'borrarDemo':if(!a.dataset.ok){peligro('Empezar en limpio',st.demo?'Se borran todos los clientes, citas, stock y ventas, y la app queda vacía para usarla de verdad. Los servicios, precios, horario y mensajes se mantienen.':'Se borran todos tus clientes, citas, stock y ventas. Los servicios, precios, horario y mensajes se mantienen.','borrarDemo','Borrar y empezar en limpio');break}if(!confirmado())break;{const cfg=st.cfg;st=defaults();st.cfg=cfg;save();close();render();toast('Listo, la app está vacía');break}
+  case'borrarTodo':if(!a.dataset.ok){peligro('Borrar todo','Se borran todos los clientes, citas, stock, ventas y también los ajustes, servicios, mensajes y portada de este teléfono.','borrarTodo','Borrar todo');break}if(!confirmado())break;st=defaults();save();close();render();break;
   }});
 sheet.addEventListener('click',e=>{if(e.target===sheet)close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)close();if(ui.tab==='agenda'&&sheet.hidden&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ui.day=addD(ui.day,e.key==='ArrowLeft'?-1:1);render()}});

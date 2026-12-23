@@ -17,7 +17,7 @@ App de gestión para un barbero que atiende en su casa y a domicilio. Funciona e
 
 Todo se guarda solo en el teléfono (almacenamiento local del navegador). No hay servidor ni base de datos en internet. Para no perder información, usa **Ajustes → Copiar respaldo** o **Exportar a Excel** de forma periódica.
 
-La app trae datos de ejemplo ficticios. En la pestaña Hoy, el botón **Empezar en limpio** los borra.
+La app trae datos de ejemplo ficticios. En la pestaña Hoy, el botón **Empezar en limpio** los borra. Antes de borrar, la app avisa, ofrece exportar o copiar un respaldo y pide escribir BORRAR para confirmar.
 
 ## Instalar en el iPhone
 
