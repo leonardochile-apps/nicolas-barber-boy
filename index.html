@@ -10,7 +10,7 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADZklEQVR42u3csXEbMRAFUOjmGnAFVgcKPYqsLhirA3didcCYXSjTKGQH7sAtOPE4oEmNz4cjsbvvhww0WOjN4g5a8e7z1+9N5FwmWyBwCBwCh8AhcAgcAofAIXAIHCJwCBwCh8AhcAgcEiNzlIW+HZ4z7fvjbq9zkBG4osk+qisqjqwyQlQ32Ts1elsROAQOgUPguJAQN0WJa5zsneoCHytZfYxf12QfVXQpd8W/guHH67e/P3z/9LDoh+wecl7W1cXRhUVuIjMW61m01r78PLanFziwOGVx//SST0YhHFjAgQUcWMCBBRzZWPxZw31wSTMWW7DIkQyXYBuyWL2G0DdjMxZbdIuVa9A5+ssYpFucfBK3eSR55tAt4MDCsfJvv6QxD5GzCXqyzAUbhm5R7p4DCziw8MzxYQ7H/WIWV3m26LUGnaNEtwj957oZCyyq4MACDizgwAIOLODAwj3HYBlkFMg9RxkWNQYHTZ9jUQYHFnBEYvF7DQFHOmYshn0bggMLOLCA41YysICj6RZwYAEHFnCMEyzgwAKOOCyCfhGl6fPNWZg+xyIVi5w4sIADCziwgAMLOLAIFtPnK1gsWYPp8zIsTJ9jUZZFThxYwBGJhelzLPqvAQ4s4MACjlvJwAKOplvAgQUcWMAxTrCAAws44rAwfY5FhzXAgQUcWHjmwCIfizw4sIADCziwGCamz1ewWLIG0+dlWJg+x6Isi5w4sIAjEgvT51j0XwMcWMCBBRy3koEFHE23gAMLOLCAY5xgAQcWcMRhYfociw5rgAMLOLDwzIFFPhZ5cGABBxZwYDFMTJ+vYLFkDabPy7AwfY5FWRY5cWABRyQWps+x6L8GOEqw2AVsG830uW6R/5kDCziwuGoC35AejvsOLLY/yII+cLRqA8a6BRxYlD9WFp0sVztE0pwpzfS5bpG2c3zcPG7VLXK0jWb6fLtuEfR/VVJ1jpPmcfNu8R9rgGNzH1jA0SFYeFu5LgvT51gUYVEFBxZwYAHHChlYeFs548ObSHIcb4fnTPv+uNuPv8iJDBUFxpFPRpS6JjuoupA4cssYv8apicAhcAgcUhxHiJuixDVO9k51gY+VrD7Gr2uyjyq6lIozpOJtReAQOAQOgUPgEDgEDoFDBA6BQ+AQOAQOgUPgkJD5Beduc1zF53GmAAAAAElFTkSuQmCC">
 <title>Nicolas Barber boy</title>
-<meta name="claude:search" content="App de gestión para un barbero que corta en su casa y a domicilio: agenda con traslado, fichas con foto, avisos por WhatsApp, insumos, ventas opcionales, KPIs, mensajes de WhatsApp editables y exportación a Excel. Diseño oscuro urbano, negro con acentos neón rosado y cian, títulos condensados. Propuesta de colores tipo letrero de neón.">
+<meta name="claude:search" content="App de gestión para un barbero que corta en su casa y a domicilio: agenda con traslado, fichas con foto, avisos por WhatsApp, insumos, ventas opcionales, KPIs, mensajes de WhatsApp editables, portada personalizable y exportación a Excel. Diseño oscuro urbano, negro con acentos neón rosado y cian, títulos condensados. Propuesta de colores tipo letrero de neón.">
 <meta name="theme-color" content="#08080b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Bebas+Neue&display=swap" rel="stylesheet">
@@ -40,6 +40,7 @@ a{color:var(--blue)}
 .top p{text-shadow:0 1px 6px rgba(0,0,0,.6)}.top h1{text-shadow:0 2px 10px rgba(0,0,0,.6)}
 .hin{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px;align-items:start}
 .ph{width:92px;height:120px;object-fit:cover;border-radius:10px;display:block}
+.cover{height:110px;border-radius:12px;background-size:cover;background-position:right 35%;display:flex;align-items:center;padding:0 14px;color:#fff;font-weight:800;font-size:20px;margin:8px 0}
 .about{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;margin-top:8px}
 .av{width:44px;height:44px;border-radius:50%;flex:none;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-weight:800;overflow:hidden;font-size:15px}
 .av img{width:100%;height:100%;object-fit:cover;display:block}
@@ -402,7 +403,12 @@ function vNumeros(){
   h+=`<div class="card"><b>Llévate los números</b><p class="mut" style="margin:4px 0 10px">Un Excel con resumen, clientes, agenda, servicios y stock, con filtros y formato de pesos.</p><button class="blue" data-act="excel">Exportar a Excel</button></div>`;
   return h}
 
-function render(){tabs();const V={hoy:vHoy,agenda:vAgenda,clientes:vClientes,stock:vStock,numeros:vNumeros};
+const GRAD='linear-gradient(90deg,rgba(8,10,20,.94) 0%,rgba(8,10,20,.72) 42%,rgba(8,10,20,.1) 100%)';
+function portadaCss(){const u=st.cfg.portada;return u?GRAD+',url("'+u+'")':''}
+function applyPortada(){const t=document.querySelector?.('.top');if(!t||!t.style)return;const v=portadaCss();t.style.backgroundImage=v;t.style.backgroundPosition=v?'center':'';t.style.backgroundSize=v?'cover':''}
+function comprimirPortada(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const W=Math.min(1200,im.naturalWidth),H=Math.round(im.naturalHeight*W/im.naturalWidth),c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(im,0,0,W,H);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.7))};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
+function prevPortada(){const b=document.getElementById('coverPrev');if(!b||!b.style)return;const v=portadaCss();const t0=document.querySelector?.('.top');b.style.backgroundImage=v||(t0&&self.getComputedStyle?getComputedStyle(t0).backgroundImage:'');b.style.backgroundPosition=v?'center':'right 35%';const r=document.getElementById('coverReset');if(r)r.hidden=!st.cfg.portada}
+function render(){tabs();applyPortada();const V={hoy:vHoy,agenda:vAgenda,clientes:vClientes,stock:vStock,numeros:vNumeros};
   document.getElementById('v').innerHTML=V[ui.tab]();
   document.getElementById('fab').hidden=!(ui.tab==='hoy'||ui.tab==='agenda');
   document.getElementById('ttl').textContent='Nicolas Barber boy';
@@ -495,6 +501,9 @@ function ajustes(){const c=st.cfg;const D=[1,2,3,4,5,6,0];
   <label class="check" style="margin-top:14px"><input type="checkbox" id="aven" ${c.ventas?'checked':''}> Activar venta de productos</label>
   <label for="afr">Frecuencia por defecto para clientes nuevos (días)</label><input id="afr" type="number" inputmode="numeric" value="${c.freqDef}">
   <button class="pri" style="width:100%;margin-top:14px" data-act="guardarCfg">Guardar ajustes</button>
+  <h2>Imagen de portada</h2><p class="mut">Es la foto del encabezado. Elige una foto horizontal; el texto se lee mejor si el lado izquierdo es oscuro.</p>
+  <div class="cover" id="coverPrev">Nicolas Barber boy</div>
+  <div class="row"><label class="wa" style="background:var(--soft);color:var(--blue);margin:0;cursor:pointer">Elegir foto<input type="file" id="coverFile" accept="image/*" hidden></label><button type="button" class="ghost" id="coverReset" data-act="portadaReset">Volver a la original</button></div>
   <h2>Mensajes de WhatsApp</h2><p class="mut">Escribe los mensajes a tu manera. Las palabras entre llaves se cambian solas por los datos de cada cliente.</p>
   <details class="card" style="margin-top:6px"><summary style="cursor:pointer;font-weight:600;min-height:32px">Campos que puedes usar</summary><p class="mut" style="margin:8px 0 0">${CAMPOS.map(([k,d])=>`<b>{${k}}</b> ${esc(d)}`).join('<br>')}</p></details>
   ${Object.entries(TPL).map(([k,[l,d]])=>`<div class="card"><label for="tp_${k}" style="margin-top:0">${esc(l)}</label><textarea id="tp_${k}" class="tpl" data-k="${k}">${esc((c.plantillas&&c.plantillas[k])||d)}</textarea><p class="mut" style="margin:8px 0 4px">Vista previa</p><div class="okbox" id="pv_${k}" style="margin-top:0;color:var(--ink);white-space:pre-wrap"></div><button type="button" class="ghost" data-act="tplReset" data-k="${k}" style="margin-top:8px">Volver al texto original</button></div>`).join('')}
@@ -508,6 +517,7 @@ function ajustes(){const c=st.cfg;const D=[1,2,3,4,5,6,0];
   <h2>Instalar en el iPhone</h2><p class="mut">${navigator.standalone?'Ya está instalada en la pantalla de inicio.':'Cuando la app tenga su propia dirección web: ábrela en Safari, toca Compartir y luego Agregar a inicio. Se abrirá a pantalla completa, con su ícono, como una app. Dentro de Claude funciona como página.'}</p>
   <p class="mut">Cada foto ocupa unos 15 KB. El teléfono guarda alrededor de 5 MB para esta app, suficiente para varios cientos de clientes con foto.</p>
   <h2>Acerca de</h2><div class="about"><img src="${IMG.pole}" alt="Poste de barbería iluminado"><p class="mut" style="margin:0">Prototipo de gestión para la barbería de ${esc(c.nombre)}. Para instalarla como app en su teléfono, esta página tiene que publicarse en su propia dirección web. Fotos: <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>.</p></div>`);
+  prevPortada();const cf=document.getElementById('coverFile');if(cf)cf.onchange=e=>{const f=e.target.files[0];if(!f)return;comprimirPortada(f).then(u=>{st.cfg.portada=u;save();applyPortada();prevPortada();toast(saved?'Portada cambiada':'No hubo espacio para guardar la portada')}).catch(()=>toast('No se pudo leer la foto'))};
   panel.querySelectorAll('.tpl').forEach(t=>{t.oninput=()=>prevTpl(t.dataset.k);prevTpl(t.dataset.k)});
   document.getElementById('fileImp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{document.getElementById('imp').value=t;toast('Archivo leído. Toca Restaurar respaldo.')})}}
 
@@ -557,6 +567,7 @@ document.addEventListener('click',e=>{
     c.foto=f;const ult=st.citas.filter(x=>x.cid===cl.id&&x.estado==='realizada').sort((a,b)=>(b.fecha+b.hora).localeCompare(a.fecha+a.hora))[0];if(!ult||ult.id===c.id||!cl.foto){cl.foto=f;cl.fotoOk=today()}podar(cl.id);save();close();render();toast('Foto guardada como foto de perfil');break}
   case'fotoCorte':fotoCorte(id);break;
   case'excel':exportarExcel();break;
+  case'portadaReset':delete st.cfg.portada;save();applyPortada();prevPortada();toast('Portada original');break;
   case'tplReset':{const ta=document.getElementById('tp_'+k);if(ta){ta.value=TPL[k][1];prevTpl(k)}break}
   case'quitarFoto':{panel.dataset.foto='none';const im=document.getElementById(k+'Img');im.hidden=true;im.removeAttribute('src');a.hidden=true;const ok=document.getElementById(k+'FotoOk');if(ok)ok.checked=false;break}
   case'nuevoCli':ficha('');break;
