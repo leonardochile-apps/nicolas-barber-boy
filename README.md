@@ -37,4 +37,4 @@ El código no contiene datos de clientes reales; esos viven solo en el teléfono
 
 ## Créditos
 
-App hecha a medida para Nicolas Barber boy. Fotos: ver [NOTICE.md](NOTICE.md).
+Proyecto realizado por Leonardo Rebolledo. Soporte: leonardo.recast@gmail.com. Fotos: ver [NOTICE.md](NOTICE.md).
